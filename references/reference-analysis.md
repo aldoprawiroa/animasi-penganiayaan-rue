@@ -1,0 +1,13 @@
+# Catatan akses referensi · V2.0
+Tidak ada references/source/ saat inspeksi. Metode untuk semua entri ialah membuka halaman publik, termasuk alternatif D, dan memeriksa sumber kreator bila tersedia. Tidak ada berkas video eksternal yang bisa diteruskan ke Video Understanding. Untuk semua baris timestamp, visual, gerak, cut dan audio langsung **belum diperiksa**. Durasi sampling eksternal 0 detik. Judul kandidat dan atribusi yang belum terkonfirmasi mengikuti brief atau identitas karya, bukan verifikasi pengunggah.
+
+|ID dan karya|Kreator atau asal|Status dan bukti tertulis|Usulan Rui dan batas adaptasi|
+|---|---|---|---|
+|A [Gildedguy vs Bog](https://www.youtube.com/watch?v=CQL-ixTcqWU)|Gildedguy|METADATA_ONLY. [Halaman karya](https://gildedguy.com/animation/gildedguy-vs-bog) memuat kredit musik. [Catatan produksi](https://gildedguy.com/working-on-vs-bog) membahas suasana gelap, keputusasaan dan pentingnya konteks emosional dalam pertarungan. Gambar tidak terbuka.|S3 tampilkan rasa takut sebelum pukulan dan reaksi sesudahnya. Hindari unsur supernatural.|
+|B [Gildedguy vs Oxob](https://www.youtube.com/watch?v=yjOmkJHZxbk)|Gildedguy|METADATA_ONLY. [Portofolio](https://gildedguy.com/portfolio/gildedguy-vs-oxob) menyebut sinkronisasi musik.|Uji aksen musik di kontak S4 tanpa menggeser cue atau mengambil lagu.|
+|C [The Box – Animator vs. Animation 10](https://www.youtube.com/watch?v=OPo5_EBO5JM)|Alan Becker|METADATA_ONLY. Judul halaman terbaca.|Uji garis aksi diam dan pegangan S6. Hindari koreografi asli.|
+|D [Akira – The Bike Chase](https://www.youtube.com/watch?v=mgmsNkE3Wrk) dan [alternatif](https://www.youtube.com/watch?v=asMZvXwOxNU)|Film Katsuhiro Otomo, pengunggah belum diketahui|METADATA_ONLY. Judul utama terbaca, alternatif gagal.|Uji sudut rendah dan laju marka S2. Hindari desain motor dan aksi ikonik film.|
+|E [Spider-Verse Prowler Chase](https://www.youtube.com/watch?v=8G_L-_6_7Ek)|Kandidat Sony Pictures Animation|PENDING_REFERENCE. Halaman tidak terbuka.|Uji foreground gelap S3 tanpa motif tokoh atau komposisi film.|
+|F [Cyanide & Happiness](https://www.youtube.com/watch?v=Wikl6tJEPh0)|Kandidat Explosm|PENDING_REFERENCE. Halaman tidak terbuka.|Uji variasi bahu dan ekspresi warga tanpa meniru wajah atau gaya humor.|
+
+Jika tersedia klip lokal berizin, prioritaskan A/C/D masing-masing 15–30 detik. Pilih melalui overview, padatkan sampling di perubahan shot dan ekstrak setiap frame kontak. Catat waktu sumber dan hubungan suara dengan aksi. Gunakan FRAME_REVIEW untuk ekstraksi frame dan AUDIOVISUAL_REVIEW hanya setelah visual dan audio benar-benar diperiksa. B/E/F opsional bila memberi informasi baru.

@@ -1,0 +1,35 @@
+{
+  "name": "animasi-penganiayaan-rui",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "audio": "node scripts/audio.mjs",
+    "qa": "npm run build && node visual-qa.cjs",
+    "render:final": "npm run audio && remotion render src/index.tsx Rui out/penganiayaan-rui-final.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=256k",
+    "studio": "remotion studio src/index.tsx",
+    "build": "tsc && remotion bundle src/index.tsx",
+    "render": "remotion render src/index.tsx Rui out/Rui.mp4 --codec=h264",
+    "v2:studio": "remotion studio phaseD4/index.tsx",
+    "v2:check": "node tools/v2-check.cjs",
+    "handoff:verify": "node tools/handoff-verify.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@remotion/cli": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
