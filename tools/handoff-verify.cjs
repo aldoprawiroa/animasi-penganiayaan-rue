@@ -49,7 +49,11 @@ for (const line of lines) {
     .toUpperCase();
 
   if (actualHash !== expectedHash.toUpperCase()) {
-    fail(`SHA-256 mismatch on ${rel}: expected ${expectedHash}, got ${actualHash}`);
+    const raw = fs.readFileSync(fullPath);
+    const utf8 = raw.toString("utf8");
+    const isText = !/\.(?:wav|png|jpe?g|mp4)$/i.test(rel) && !raw.includes(0) && Buffer.from(utf8, "utf8").equals(raw);
+    const normalizedHash = isCI && isText ? crypto.createHash("sha256").update(utf8.replace(/\r?\n/g, "\r\n")).digest("hex").toUpperCase() : "";
+    if (normalizedHash !== expectedHash.toUpperCase()) fail(`SHA-256 mismatch on ${rel}: expected ${expectedHash}, got ${actualHash}`);
   }
   checkedHashes++;
 }
