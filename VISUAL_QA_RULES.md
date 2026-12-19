@@ -92,3 +92,8 @@ PhaseD3 · Saat tokoh menoleh, periksa apakah membalik kepala saja menjaga sisi 
 PhaseD4 · Pada langkah menyamping, cocokkan arah ujung sepatu dan tekukan lutut dengan perpindahan tubuh. Periksa rantai tangan kanan setelah mirror penuh. Pada tarikan, uji jarak kedua kepala saat dada berbalik serta orientasi sol terpisah dari torso. Pada motor, periksa sambungan visual dari garpu ke tiap genggaman saat suspensi turun.
 
 PhaseD5 - Periksa properti di SVG hasil komposit untuk setiap frame pose, termasuk batas masuk dan keluar insert. Bandingkan ruang negatif dengan wajah serta tangan lawan saat zoom maksimum. Pada panel dan dua motor yang bertumpuk, ikuti ujung ekor atau titik pikiran sampai pembicara pada 360x640.
+
+## V2.6 — Audio Overhaul
+- Remotion melarang garis bawah (`_`) pada `Composition id`; gunakan huruf/angka/tanda hubung (mis. `PhaseE-Audio`).
+- Bangun stem BLEEP 1000 Hz secara terpisah dan jumlahkan sesudah reverb serta kompresi bus SFX (dengan ducking halus pada stem lain), lalu verifikasi per-frame 800 sampel via Hann-windowed Goertzel agar nol kebocoran sebelum/sesudah cue.
+- Hindari filter resonansi Q tinggi (>5) atau injeksi sinus murni dominan pada decit rem motor agar tidak terdengar seperti pekikan vokal atau siulan; utamakan filtered noise karet-aspal.

@@ -10,7 +10,7 @@
     "studio": "remotion studio src/index.tsx",
     "build": "tsc && remotion bundle src/index.tsx",
     "render": "remotion render src/index.tsx Rui out/Rui.mp4 --codec=h264",
-    "v2:studio": "remotion studio phaseD5/index.tsx",
+    "v2:studio": "remotion studio phaseE/index.tsx",
     "v2:check": "node tools/v2-check.cjs",
     "handoff:verify": "node tools/handoff-verify.cjs"
   },

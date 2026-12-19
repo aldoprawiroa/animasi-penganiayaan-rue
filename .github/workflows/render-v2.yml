@@ -6,11 +6,11 @@ on:
       entry:
         description: "Remotion entry file"
         required: true
-        default: "phaseD5/index.tsx"
+        default: "phaseE/index.tsx"
       composition:
         description: "Composition ID"
         required: true
-        default: "PhaseD5"
+        default: "PhaseE-Audio"
       crf:
         description: "H.264 CRF quality (16 = Master V2.7)"
         required: true
@@ -22,11 +22,11 @@ on:
       sfx_path:
         description: "SFX WAV path"
         required: true
-        default: "public/audio/sfx.wav"
+        default: "public/audio-v2/sfx.wav"
       bgm_path:
         description: "BGM WAV/MP3 path"
         required: true
-        default: "public/audio/bgm.wav"
+        default: "public/audio-v2/bgm.wav"
 
 jobs:
   preflight:
@@ -132,7 +132,7 @@ jobs:
 
           ffmpeg -y -f concat -safe 0 -i concat-list.txt -c:v copy release/video-only.mp4
 
-          if [ -f "public/audio/bgm.mp3" ] && [ "${{ inputs.bgm_path }}" = "public/audio/bgm.wav" ]; then
+          if [ -f "public/audio/bgm.mp3" ] && { [ "${{ inputs.bgm_path }}" = "public/audio-v2/bgm.wav" ] || [ "${{ inputs.bgm_path }}" = "public/audio/bgm.wav" ]; }; then
             BGM_FILE="public/audio/bgm.mp3"
             BGM_LOOP="-stream_loop -1"
           else
