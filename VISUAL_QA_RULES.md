@@ -90,3 +90,5 @@ Uji akhir gerak menjauh sampai fade. Proyeksikan jarak jok dengan skala motor da
 PhaseD3 · Saat tokoh menoleh, periksa apakah membalik kepala saja menjaga sisi anatomis gestur. Periksa lengan bebas di samping badan dan telapak aktif di depan latar ramai. Tempatkan sol warga relatif terhadap garis tanah tiap baris dan cocokkan bayangan kontak.
 
 PhaseD4 · Pada langkah menyamping, cocokkan arah ujung sepatu dan tekukan lutut dengan perpindahan tubuh. Periksa rantai tangan kanan setelah mirror penuh. Pada tarikan, uji jarak kedua kepala saat dada berbalik serta orientasi sol terpisah dari torso. Pada motor, periksa sambungan visual dari garpu ke tiap genggaman saat suspensi turun.
+
+PhaseD5 - Periksa properti di SVG hasil komposit untuk setiap frame pose, termasuk batas masuk dan keluar insert. Bandingkan ruang negatif dengan wajah serta tangan lawan saat zoom maksimum. Pada panel dan dua motor yang bertumpuk, ikuti ujung ekor atau titik pikiran sampai pembicara pada 360x640.

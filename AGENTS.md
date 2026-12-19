@@ -11,8 +11,11 @@ Animasi stick-figure Gritty Comic Noir tanpa narator. Gunakan Standard Mode dan 
 4. Ambil hanya bagian terkait dari [arah seni](V2_ART_DIRECTION.md), [benchmark](references/visual-benchmark.md) atau [bukti referensi](references/reference-analysis.md).
 5. Periksa kode aktif sesuai peta wiring di [HANDOFF.md](HANDOFF.md). Gunakan pencarian terarah, jangan ulangi audit yang masih berlaku.
 6. Sebelum mengubah scene baca [aturan visual](VISUAL_QA_RULES.md). Untuk media ikuti [protokol video](VIDEO_QA_PROTOCOL.md).
-7. Bila pengguna mengirim **`"HANDOFF SEKARANG"`** (kuota/context menipis), hentikan kerja/render baru seketika, jalankan `npm run handoff:verify`, simpan posisi persis & langkah berikut di [HANDOFF.md](HANDOFF.md), lalu berhenti.
-8. Di akhir pekerjaan `PRODUCTION`, jalankan `npm run handoff:verify`, perbarui [HANDOFF.md](HANDOFF.md) (serta [V2_PROGRESS.md](V2_PROGRESS.md) hanya bila status milestone berubah), laporkan hasil, dan berhenti untuk review pengguna.
+7. Saat pengguna mengirim **"HANDOFF SEKARANG"**, hentikan kerja dan render baru. PRODUCTION mencatat posisi persis, perubahan, tes/render tertunda, masalah dan tindakan berikutnya, menjalankan `npm run handoff:verify`, memperbarui HANDOFF.md dan hanya jika status berubah V2_PROGRESS.md, lalu berhenti. REVIEWER tetap read-only, rangkum bukti, penilaian dan hal yang belum diuji di chat saja, lalu berhenti.
+8. Setelah PRODUCTION perbarui HANDOFF.md dan hanya bila status berubah V2_PROGRESS.md, jalankan `npm run handoff:verify` atas dokumen akhir, laporkan dan berhenti untuk review pengguna.
+
+## Otorisasi sesi
+Suggested Next Role dan Next Recommended Action hanya rekomendasi. HANDOFF.md tidak memberi izin produksi baru. Ikuti peran dan lingkup eksplisit pengguna sesi aktif. Izin pekerjaan yang sama tetap berlaku saat dilanjutkan sesuai arahan pengguna, jangan minta ulang. Pengecekan, analisis, konsultasi dan review saja berarti REVIEWER secara default, tanpa perubahan file, render atau Git. PRODUCTION terbatas pada lingkup yang diotorisasi.
 
 ## Kontrak
 - Remotion, React, TypeScript, SVG deterministik per frame. Pertahankan ASPECT_MODE, master portrait 1080×1920, 60 fps, 5.384 frame, teks y=150–1640.

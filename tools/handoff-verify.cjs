@@ -99,6 +99,17 @@ if (!fs.existsSync(path.join(ROOT, activeEntry))) {
   fail("Active Entry file does not exist: " + activeEntry);
 }
 
+const id = handoffText.match(/\*\*Active Composition ID\*\*:\s*`([^`]+)`/)?.[1];
+const source = fs.readFileSync(activeEntry, "utf8");
+const workflow = fs.readFileSync(".github/workflows/render-v2.yml", "utf8");
+if (!id || !source.includes('id="' + id + '"') ||
+    !source.includes('from "./timeline"') ||
+    require("../package.json").scripts["v2:studio"] !== "remotion studio " + activeEntry ||
+    ![activeEntry,id].every(value => workflow.includes('default: "' + value + '"')) ||
+    !handoffText.includes("](" + activeEntry + ")") ||
+    !fs.existsSync(path.join(path.dirname(activeEntry), "regression.cjs")))
+  fail("Active entry/composition drift");
+if (checkedHashes + skippedCiHashes !== 483) fail("Expected 483 baseline entries");
 const handoffGate = handoffText.match(/\*\*Gate Status\*\*:\s*`([^`]+)`/);
 const progressGate = progressText.match(/\*\*Status\*\*:\s*`([^`]+)`/);
 if (!handoffGate || !progressGate) {

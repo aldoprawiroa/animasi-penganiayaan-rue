@@ -10,14 +10,22 @@ const ROOT = process.cwd();
 const isCI = process.argv.includes("--ci");
 
 async function runCheck() {
-  // 1. TypeScript check on active phaseD4 (read-only)
+  // Dynamically detect active phase directory from HANDOFF.md
+  const handoffText = fs.readFileSync(path.join(ROOT, "HANDOFF.md"), "utf8");
+  const entryMatch = handoffText.match(/\*\*Active Entry\*\*:\s*\[([^\]]+)\]/);
+  assert(entryMatch,"Missing Active Entry");
+  const activeEntry = entryMatch[1];
+  const activeDir = path.posix.dirname(activeEntry.replace(/\\/g, "/"));
+  const activeTimeline = `${activeDir}/timeline.ts`;
+
+  // 1. TypeScript check on active phase directory (read-only)
   const tscBin = path.join(
     ROOT,
     "node_modules",
     ".bin",
     process.platform === "win32" ? "tsc.cmd" : "tsc",
   );
-  execFileSync(tscBin, ["--noEmit", "-p", "phaseD4"], {
+  execFileSync(tscBin, ["--noEmit", "-p", activeDir], {
     stdio: "inherit",
     shell: process.platform === "win32",
   });
@@ -49,7 +57,7 @@ async function runCheck() {
   }
 
   const out = await esbuild.build({
-    entryPoints: ["phaseD4/timeline.ts"],
+    entryPoints: [activeTimeline],
     bundle: true,
     loader: { ".png": "dataurl" },
     packages: "external",
@@ -101,17 +109,20 @@ async function runCheck() {
   assert.equal(fps, 60);
   assert.deepEqual(offsets, [0, 180, 720, 1380, 2120, 2630, 3604, 4139, 4604]);
 
+  const regression = require(path.join(ROOT,activeDir,"regression.cjs"));
   for (; n < duration; n++) {
+    if(offsets.includes(n)) console.log("Checking",activeDir,n);
     const { Scene, f } = locate(n);
     const i = scenes.indexOf(Scene);
     assert(f >= 0 && f < frames[i]);
-    if ([0, 4, 5].includes(i) && f !== 0 && f !== frames[i] - 1) continue;
+    if (i === 0 && f !== 0 && f !== frames[i] - 1) continue;
 
     const html = () =>
       renderToStaticMarkup(
         React.createElement("svg", {}, React.createElement(Scene, { f })),
       );
     const result = html();
+    regression(i,f,result,mod.exports);
     assert(
       !/NaN|Infinity/.test(
         result.replace(/data:image\/png;base64,[A-Za-z0-9+/=]+/g, "bitmap"),
