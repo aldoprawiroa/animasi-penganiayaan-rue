@@ -6,11 +6,11 @@ on:
       entry:
         description: "Remotion entry file"
         required: true
-        default: "phaseE/index.tsx"
+        default: "phaseE2/index.tsx"
       composition:
         description: "Composition ID"
         required: true
-        default: "PhaseE-Audio"
+        default: "PhaseE2-Final"
       crf:
         description: "H.264 CRF quality (16 = Master V2.7)"
         required: true

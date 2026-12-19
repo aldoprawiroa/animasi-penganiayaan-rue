@@ -97,3 +97,8 @@ PhaseD5 - Periksa properti di SVG hasil komposit untuk setiap frame pose, termas
 - Remotion melarang garis bawah (`_`) pada `Composition id`; gunakan huruf/angka/tanda hubung (mis. `PhaseE-Audio`).
 - Bangun stem BLEEP 1000 Hz secara terpisah dan jumlahkan sesudah reverb serta kompresi bus SFX (dengan ducking halus pada stem lain), lalu verifikasi per-frame 800 sampel via Hann-windowed Goertzel agar nol kebocoran sebelum/sesudah cue.
 - Hindari filter resonansi Q tinggi (>5) atau injeksi sinus murni dominan pada decit rem motor agar tidak terdengar seperti pekikan vokal atau siulan; utamakan filtered noise karet-aspal.
+
+## V2.7 — Polesan Pra-Master (PhaseE2)
+- Oklusi kaki jauh motor (`f0280`, `f0568`, `f0800`, `f1280`, `f1440`, `f1940`, `f4560`, `f4604`, `f5250`): pisahkan `parts[1]` (far leg) dari hasil tunggal `Figure({ a })` untuk dirender di belakang `<Bike>`, dan render sisa tubuh (`parts[0], parts[2..5]`) di depan `<Bike>` — berlaku untuk `Moto`, `Departure`, `TripBike`, dan penumpang terpisah (`passenger(f)` saat `seat > 0`) tanpa memanggil `Figure()` dua kali atau mengubah geometri `solve()`.
+- Perspektif kendaraan latar (`S8 f4604–4740`): tempatkan koordinat `y` ban motor latar di lajur jalan bawah ambang bangunan (`y=1178`, di bawah ambang pintu Set D `y≈1165`), jaga pemisahan kedalaman terhadap kendaraan depan (`y=1341`) dan jalur titik balon pikiran.
+- Lintasan tengah ayunan STOP (`S7 f4386`): pose awal dan hold akhir yang aman belum menjamin tengah busur bebas tabrakan; tambahkan tekukan siku sementara (`sin(π·t)` nol di ujung) agar tangan melewati kerudung Dinda dengan jarak bersih tanpa mengubah pose hold (`f≥275`) maupun non-slip kaki.
